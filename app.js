@@ -496,12 +496,11 @@ async function togglePlayback() {
     currentColumn = -1;
     needsRepaint = true;
   }
-  ui.playButton.textContent = isPlaying ? 'Stop' : 'Play';
+  ui.playButton.textContent = isPlaying ? 'Стоп' : 'Старт';
 }
 
 ui.playButton.onclick = togglePlayback;
 
-// Spacebar = play / stop (unless you are typing or pressing a control).
 addEventListener('keydown', event => {
   if (event.code === 'Space' && !/INPUT|SELECT|BUTTON/.test(event.target.tagName)) {
     event.preventDefault();
@@ -509,7 +508,6 @@ addEventListener('keydown', event => {
   }
 });
 
-// Stop in background tabs: avoids glitches and saves battery.
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && isPlaying) togglePlayback();
 });
