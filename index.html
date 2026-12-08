@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-mode="shp">
+  <header class="hat">
+    <div>
+      <h1>Анализ коллажей</h1>
+    </div>
+
+    <div class="segmented" id="mode-tabs" role="tablist">
+      <button data-mode="img">Картинка</button>
+      <button class="is-active" data-mode="shp">Коллаж</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="stage">
+      <div class="canvas-frame" id="canvas-frame" aria-label="Score canvas">
+      </div>
+
+      <div class="toolbar">
+        <button class="primary-button" id="play-button">Старт</button>
+
+        <div class="toolbar-group" data-only="img">
+          <button id="sample-sunset">Пример 1</button>
+          <button id="sample-ocean">Пример 2</button>
+          <label class="file-button">
+            Загрузить
+            <input type="file" id="file-input" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <div class="toolbar-group" data-only="shp">
+          <button id="scatter-button">Расстановка</button>
+          <button id="clear-button">Очистить</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+
+      <section class="panel" data-only="img">
+        <h2 class="panel-title">Температура</h2>
+        <div class="meter"><i class="meter-marker" id="temperature-marker"></i></div>
+      </section>
+
+      <section class="panel" data-only="shp">
+        <h2 class="panel-title">Инструменты</h2>
+        <div class="segmented segmented--spaced" id="tool-buttons">
+          <button class="is-active" data-tool="place">Ставить</button>
+          <button data-tool="select">Двигать</button>
+          <button data-tool="erase">Стирать</button>
+        </div>
+
+        <h2 class="panel-title">Форма</h2>
+        <div class="field-row" id="shape-buttons"></div>
+
+        <h2 class="panel-title">Размер</h2>
+        <div class="field-row" id="size-buttons"></div>
+
+        <h2 class="panel-title">Цвет</h2>
+        <div class="field-row" id="color-buttons"></div>
+        <p class="hint" id="color-description"></p>
+
+        <label class="field">
+          Сетка
+          <select id="grid-size">
+            <option value="8x4">Большая сетка, 8 &times; 4</option>
+            <option value="16x8" selected>обычная сетка, 16 &times; 8</option>
+            <option value="32x16">Маленькая сетка, 32 &times; 16</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Звук</h2>
+
+        <div class="segmented segmented--spaced" id="major-minor">
+          <button data-value="auto" data-only="img">Авто</button>
+          <button data-value="major">Мажор</button>
+          <button data-value="minor">Минор</button>
+        </div>
+        <p class="hint hint--tight" id="major-minor-note"></p>
+
+        <div class="field-row">
+          <label class="field">
+            Темп
+            <input type="range" id="tempo" min="60" max="200" value="110">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            Направление
+            <select id="direction">
+              <option value="ltr">Слева направо</option>
+              <option value="rtl">Справа налево</option>
+              <option value="pingpong">Оба</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row" data-only="img">
+
+          <label class="field">
+            Максимум нот на колонку
+            <select id="max-notes">
+              <option>1</option>
+              <option>2</option>
+              <option selected>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
